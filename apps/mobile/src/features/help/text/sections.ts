@@ -7,6 +7,7 @@ export const HELP_SECTION_IDS = [
   "emergency",
   "faq",
   "about",
+  "privacy",
 ] as const;
 export type HelpSectionId = (typeof HELP_SECTION_IDS)[number];
 

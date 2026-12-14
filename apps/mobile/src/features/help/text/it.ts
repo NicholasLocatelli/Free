@@ -91,8 +91,28 @@ export const IT_SECTIONS: Readonly<Record<HelpSectionId, SectionText>> = {
     summary: "Cosa fa e cosa non fa.",
     body: [
       "Questa app non è una terapia e non sostituisce un professionista.",
+      "Non è un dispositivo medico: non fa diagnosi e non tratta né previene alcuna malattia o disturbo. Per una valutazione rivolgiti a un medico o a un servizio per le dipendenze.",
       "I tuoi dati restano sul telefono: nessun account, nessuna pubblicità, nessun invio in rete.",
       "Le risorse sono verificate su fonti ufficiali; ogni scheda indica la fonte e la data di verifica.",
+      "Free è un progetto indipendente: non è affiliato né approvato dagli enti e dai servizi citati, di cui riporta solo i contatti pubblici.",
+    ],
+  },
+  privacy: {
+    title: "Informativa sulla privacy",
+    summary: "Quali dati usa l'app e dove restano.",
+    body: [
+      "Sviluppatore e titolare: Nicholas Locatelli. Per contatti usa l'indirizzo email indicato nella scheda dell'app sullo store.",
+      "In breve: l'app non richiede registrazione e non chiede nome, email o numero di telefono. Tutto ciò che inserisci resta solo su questo telefono. L'app non invia dati a server, non usa strumenti di analisi né pubblicità, non vende né condivide dati.",
+      "Dati che inserisci e che restano nello spazio privato dell'app su questo telefono:",
+      "• Percorso: date di inizio, periodi, ricadute, impulsi e note.",
+      "• Stima del denaro, se la attivi.",
+      "• Preferenze: lingua, paese, tema, promemoria, blocco dell'app.",
+      "Questi dati possono riguardare la tua salute. Per questo non lasciano il telefono e nessuno, nemmeno lo sviluppatore, può leggerli.",
+      'I dati sono esclusi dai backup automatici del sistema. Se crei un file con "Esporta in un file", decidi tu dove salvarlo: il file non è cifrato e chi vi accede può leggerlo.',
+      "Permessi: le notifiche servono solo per i promemoria che attivi, e i loro testi non rivelano il contenuto dell'app. L'impronta, il volto o il PIN del blocco dell'app sono verificati dal sistema operativo: l'app non li riceve e non li salva.",
+      "I numeri e i siti della sezione Aiuto si aprono nell'app del telefono o nel browser solo quando li tocchi. Da quel momento valgono le informative di quei servizi.",
+      "Puoi cancellare tutto in ogni momento da Impostazioni → Privacy e dati → Cancella tutti i dati, oppure disinstallando l'app.",
+      "Se l'informativa cambia, la nuova versione sarà in questa pagina e nella scheda dell'app sullo store. Versione del 14 dicembre 2026.",
     ],
   },
 };

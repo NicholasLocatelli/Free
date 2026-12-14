@@ -128,6 +128,7 @@ export const messages = {
   "settings.saved": "Salvato.",
   "settings.reminders": "Promemoria",
   "settings.privacy": "Privacy e dati",
+  "privacy.readPolicy": "Leggi l'informativa sulla privacy",
   "lock.title": "App bloccata",
   "lock.unlock": "Sblocca",
   "lock.prompt": "Sblocca l'app",

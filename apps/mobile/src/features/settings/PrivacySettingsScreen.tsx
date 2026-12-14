@@ -32,6 +32,8 @@ interface PrivacySettingsScreenProps {
   onBack: () => void;
   /** Called after all data was deleted: the app goes back to onboarding. */
   onDeleted: () => void;
+  /** Opens the privacy policy, required in the app by Google Play. */
+  onOpenPolicy?: () => void;
   now?: () => number;
 }
 
@@ -45,6 +47,7 @@ export function PrivacySettingsScreen({
   files,
   onBack,
   onDeleted,
+  onOpenPolicy,
   now = Date.now,
 }: PrivacySettingsScreenProps) {
   const journey = useJourneyStore((s) => s.journey);
@@ -141,6 +144,9 @@ export function PrivacySettingsScreen({
       <AppText variant="display" accessibilityRole="header">
         {t("settings.privacy")}
       </AppText>
+      {onOpenPolicy ? (
+        <Button label={t("privacy.readPolicy")} variant="secondary" onPress={onOpenPolicy} />
+      ) : null}
 
       <Toggle
         label={t("lock.toggle")}
