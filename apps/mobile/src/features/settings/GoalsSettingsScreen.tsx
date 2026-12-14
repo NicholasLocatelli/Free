@@ -4,6 +4,7 @@ import { formatGoal } from "../../i18n/format";
 import { t, type MessageKey } from "../../i18n";
 import { useJourneyStore } from "../../state/JourneyStoreProvider";
 import { AppText, Button, Card, Screen, TextField } from "../../ui";
+import { ErrorText } from "../shared/FormMessages";
 
 const HOURS_PER_DAY = MS_PER_DAY / MS_PER_HOUR;
 const MAX_DAYS = Math.floor(MAX_MILESTONE_HOURS / HOURS_PER_DAY);
@@ -61,11 +62,7 @@ export function GoalsSettingsScreen({ onBack }: { onBack: () => void }) {
         keyboardType="number-pad"
         maxLength={DAYS_MAX_LENGTH}
       />
-      {error !== null && (
-        <AppText color="warning" accessibilityRole="alert">
-          {t(error)}
-        </AppText>
-      )}
+      <ErrorText error={error} />
       <Button label={t("goals.addButton")} onPress={add} />
       <Button
         label={t("goals.reset")}

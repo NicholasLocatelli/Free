@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { formatDayTime } from "../../i18n/format";
-import { t, type MessageKey } from "../../i18n";
+import { t } from "../../i18n";
 import { useJourneyStore } from "../../state/JourneyStoreProvider";
 import { AppText, Button, Screen, TextField } from "../../ui";
 import { currentTimeText, parseMoment, type MomentInput } from "../shared/formInputs";
+import { FeedbackText, type Feedback } from "../shared/FormMessages";
 
 const DAYS_MAX_LENGTH = 4;
 
@@ -22,7 +23,7 @@ export function StartSettingsScreen({
     daysAgo: "0",
     time: currentTimeText(now()),
   }));
-  const [message, setMessage] = useState<{ key: MessageKey; error: boolean } | null>(null);
+  const [message, setMessage] = useState<Feedback | null>(null);
 
   const current = journey?.periods.at(-1);
   if (!current) return null;
@@ -81,15 +82,7 @@ export function StartSettingsScreen({
           {t("onboarding.start.preview", { date: formatDayTime(preview.value) })}
         </AppText>
       )}
-      {message && (
-        <AppText
-          color={message.error ? "warning" : "success"}
-          accessibilityRole={message.error ? "alert" : "text"}
-          accessibilityLiveRegion="polite"
-        >
-          {t(message.key)}
-        </AppText>
-      )}
+      <FeedbackText feedback={message} />
       <Button label={t("common.save")} onPress={save} />
     </Screen>
   );

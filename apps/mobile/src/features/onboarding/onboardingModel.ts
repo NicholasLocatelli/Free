@@ -15,7 +15,6 @@ import {
 
 export {
   currentTimeText,
-  MAX_DAYS_AGO,
   parseAmountToMinor,
   parseSessions,
   type MoneyError,

@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Platform } from "react-native";
-import { count, t, type MessageKey } from "../../i18n";
+import { count, t } from "../../i18n";
 import { formatDay } from "../../i18n/format";
 import { AppText, Button, Card, Chip, ChoiceGroup, ResourceCard, Screen } from "../../ui";
 import { toResource } from "../help/content";
 import { useCountryHelp } from "../locale/LocaleProvider";
 import { useBlocker } from "./BlockerProvider";
 import { COMMITMENT_DAYS, isCommitted, type CommitmentDays } from "./blockerState";
-
-type Feedback = { key: MessageKey; vars?: Record<string, string>; error: boolean };
+import { FeedbackText, type Feedback } from "../shared/FormMessages";
 
 interface BlockerScreenProps {
   onBack: () => void;
@@ -154,15 +153,7 @@ export function BlockerScreen({ onBack, now = Date.now }: BlockerScreenProps) {
         </Card>
       )}
 
-      {feedback && (
-        <AppText
-          color={feedback.error ? "warning" : "success"}
-          accessibilityRole={feedback.error ? "alert" : "text"}
-          accessibilityLiveRegion="polite"
-        >
-          {t(feedback.key, feedback.vars)}
-        </AppText>
-      )}
+      <FeedbackText feedback={feedback} />
 
       {freeTools.length > 0 && (
         <>

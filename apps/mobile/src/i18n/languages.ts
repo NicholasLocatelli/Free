@@ -3,7 +3,7 @@ export const LANGUAGES = ["it", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** Used when the phone is set to a language the app does not have yet. */
-export const FALLBACK_LANGUAGE: Language = "en";
+const FALLBACK_LANGUAGE: Language = "en";
 
 /** Formatting conventions (dates, numbers) for each language. */
 export const INTL_LOCALES: Readonly<Record<Language, string>> = { it: "it-IT", en: "en-GB" };

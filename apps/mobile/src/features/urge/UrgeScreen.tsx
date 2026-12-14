@@ -4,6 +4,7 @@ import { t, type MessageKey } from "../../i18n";
 import { tagLabel } from "../../i18n/tags";
 import { useJourneyStore } from "../../state/JourneyStoreProvider";
 import { AppText, Button, Chip, ChoiceGroup, Screen, TextField } from "../../ui";
+import { ErrorText } from "../shared/FormMessages";
 
 const INTENSITIES = Array.from(
   { length: MAX_INTENSITY - MIN_INTENSITY + 1 },
@@ -171,11 +172,7 @@ export function UrgeScreen({ onDone, onRelapse, onCancel }: UrgeScreenProps) {
         maxLength={MAX_NOTE_LENGTH}
       />
 
-      {error !== null && (
-        <AppText color="warning" accessibilityRole="alert">
-          {t(error)}
-        </AppText>
-      )}
+      <ErrorText error={error} />
       <Button label={t("common.save")} onPress={save} />
       <Button label={t("common.cancel")} variant="tertiary" onPress={onCancel} />
     </Screen>

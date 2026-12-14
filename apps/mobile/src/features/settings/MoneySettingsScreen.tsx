@@ -1,9 +1,10 @@
 import type { FrequencyUnit } from "@free/core";
 import { useState } from "react";
-import { t, type MessageKey } from "../../i18n";
+import { t } from "../../i18n";
 import { useJourneyStore } from "../../state/JourneyStoreProvider";
 import { AppText, Button, Chip, ChoiceGroup, Screen, TextField, Toggle } from "../../ui";
 import { moneyInputFromSettings, parseMoneyInput, type MoneyInput } from "../shared/formInputs";
+import { FeedbackText, type Feedback } from "../shared/FormMessages";
 
 const UNITS: readonly FrequencyUnit[] = ["day", "week", "month"];
 
@@ -14,7 +15,7 @@ export function MoneySettingsScreen({ onBack }: { onBack: () => void }) {
   const [input, setInput] = useState<MoneyInput | null>(() =>
     journey ? moneyInputFromSettings(journey.money) : null,
   );
-  const [message, setMessage] = useState<{ key: MessageKey; error: boolean } | null>(null);
+  const [message, setMessage] = useState<Feedback | null>(null);
 
   if (!input) return null;
   const edit = (patch: Partial<MoneyInput>) => {
@@ -77,15 +78,7 @@ export function MoneySettingsScreen({ onBack }: { onBack: () => void }) {
           />
         ))}
       </ChoiceGroup>
-      {message && (
-        <AppText
-          color={message.error ? "warning" : "success"}
-          accessibilityRole={message.error ? "alert" : "text"}
-          accessibilityLiveRegion="polite"
-        >
-          {t(message.key)}
-        </AppText>
-      )}
+      <FeedbackText feedback={message} />
       <Button label={t("common.save")} onPress={save} />
     </Screen>
   );
