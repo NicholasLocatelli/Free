@@ -88,3 +88,24 @@ describe("in English", () => {
     expect(screen.getAllByText(/Source: .* · checked on 7 November 2026/)).toHaveLength(2);
   });
 });
+
+describe("Legal texts", () => {
+  it.each(["it", "en"] as const)("states in %s that the app is not a medical device", (lang) => {
+    setLanguage(lang);
+    try {
+      const about = section("about").body.join(" ");
+      expect(about).toMatch(
+        lang === "it" ? /non è un dispositivo medico/i : /not a medical device/i,
+      );
+    } finally {
+      setLanguage("it");
+    }
+  });
+
+  it("shows the privacy policy inside the app, without placeholders", () => {
+    const policy = section("privacy");
+    expect(policy.title).toBe("Informativa sulla privacy");
+    expect(policy.body.join(" ")).toMatch(/salute/);
+    expect(policy.body.join(" ")).not.toMatch(/da completare|\[/i);
+  });
+});

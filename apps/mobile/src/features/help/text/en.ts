@@ -87,8 +87,28 @@ export const EN_SECTIONS: Readonly<Record<HelpSectionId, SectionText>> = {
     summary: "What it does and what it doesn't.",
     body: [
       "This app is not therapy and does not replace a professional.",
+      "It is not a medical device: it does not diagnose, treat or prevent any disease or disorder. For an assessment, talk to a doctor or an addiction service.",
       "Your data stays on your phone: no account, no advertising, nothing sent over the internet.",
       "Sources of help are checked against official sources; each card shows the source and the date it was checked.",
+      "Free is an independent project: it is not affiliated with or endorsed by the organisations and services it mentions, and only shows their public contact details.",
+    ],
+  },
+  privacy: {
+    title: "Privacy policy",
+    summary: "What data the app uses and where it stays.",
+    body: [
+      "Developer and data controller: Nicholas Locatelli. To get in touch, use the email address shown on the app's store page.",
+      "In short: the app needs no sign-up and never asks for your name, email or phone number. Everything you enter stays on this phone only. The app sends no data to any server, uses no analytics or advertising, and never sells or shares data.",
+      "Data you enter, kept in the app's private storage on this phone:",
+      "• Your journey: start dates, periods, relapses, urges and notes.",
+      "• The money estimate, if you turn it on.",
+      "• Preferences: language, country, theme, reminders, app lock.",
+      "This data may be about your health. That is why it never leaves the phone and nobody, not even the developer, can read it.",
+      'The data is excluded from automatic system backups. If you create a file with "Export to a file", you choose where to keep it: the file is not encrypted, and anyone who can open it can read it.',
+      "Permissions: notifications are used only for the reminders you turn on, and their text never reveals what the app is about. The fingerprint, face or PIN for the app lock is checked by the operating system: the app never receives or stores it.",
+      "Numbers and websites in the Help section open in your phone or browser only when you tap them. From then on, those services' own policies apply.",
+      "You can delete everything at any time from Settings → Privacy and data → Delete all data, or by uninstalling the app.",
+      "If this policy changes, the new version will be on this page and on the app's store page. Version of 14 December 2026.",
     ],
   },
 };

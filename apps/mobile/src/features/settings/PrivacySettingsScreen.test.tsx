@@ -29,13 +29,20 @@ async function setup(
 ) {
   const { files, shared } = fakeFiles(options.picked ?? null);
   const onDeleted = jest.fn();
+  const onOpenPolicy = jest.fn();
   const auth = options.auth ?? createFakeDeviceAuth();
   const scheduler = createFakeScheduler();
   const blocker = createFakeBlocker();
   blocker.state.running = true;
   const settings = createMemorySettings({ theme: "dark" });
   const app = await renderApp(
-    <PrivacySettingsScreen files={files} onBack={jest.fn()} onDeleted={onDeleted} now={() => T0} />,
+    <PrivacySettingsScreen
+      files={files}
+      onBack={jest.fn()}
+      onDeleted={onDeleted}
+      onOpenPolicy={onOpenPolicy}
+      now={() => T0}
+    />,
     {
       repository: createMemoryRepository(newJourney()),
       settings,
@@ -44,10 +51,16 @@ async function setup(
       blocker,
     },
   );
-  return { ...app, shared, onDeleted, auth, scheduler, blocker };
+  return { ...app, shared, onDeleted, onOpenPolicy, auth, scheduler, blocker };
 }
 
 describe("PrivacySettingsScreen", () => {
+  it("opens the privacy policy, which Google Play requires inside the app", async () => {
+    const { onOpenPolicy } = await setup();
+    await press("Leggi l'informativa sulla privacy");
+    expect(onOpenPolicy).toHaveBeenCalledTimes(1);
+  });
+
   it("exports the journey and portable settings, warning that the file is not encrypted", async () => {
     const { shared } = await setup();
     expect(screen.getByText(/Il file non è cifrato/)).toBeOnTheScreen();

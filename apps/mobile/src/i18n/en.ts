@@ -127,6 +127,7 @@ export const en: Readonly<Record<MessageKey, string>> = {
   "settings.saved": "Saved.",
   "settings.reminders": "Reminders",
   "settings.privacy": "Privacy and data",
+  "privacy.readPolicy": "Read the privacy policy",
   "lock.title": "App locked",
   "lock.unlock": "Unlock",
   "lock.prompt": "Unlock the app",

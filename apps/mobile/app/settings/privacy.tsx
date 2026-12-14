@@ -15,6 +15,9 @@ export default function PrivacySettings() {
       onDeleted={() => {
         router.dismissTo("/");
       }}
+      onOpenPolicy={() => {
+        router.push("/help/privacy");
+      }}
     />
   );
 }

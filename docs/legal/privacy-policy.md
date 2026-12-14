@@ -1,45 +1,53 @@
-# Informativa sulla privacy — BOZZA
+# Informativa sulla privacy
 
-> ⚠️ **Bozza tecnica, non revisionata da un legale.** Prima della pubblicazione sugli store va
-> verificata da un professionista e completata con i dati del titolare (input umano, #13).
-> Descrive il comportamento dell'app al 2026-10-18.
+> Il testo mostrato agli utenti è nell'app: Aiuto → Informativa sulla privacy
+> (`apps/mobile/src/features/help/text/it.ts` ed `en.ts`, sezione `privacy`), aperto anche da
+> Impostazioni → Privacy e dati. Questa pagina ne è la copia da pubblicare all'indirizzo
+> pubblico richiesto da Google Play: va tenuta allineata a ogni modifica.
+>
+> ⚠️ Non ancora revisionata da un legale (vedi `docs/legal/publication-checklist.md`).
+> Quando arriverà il blocco dei siti (VPN locale) o un acquisto nell'app, l'informativa va
+> aggiornata prima del rilascio.
 
-**App:** Free · **Titolare:** _[da completare]_ · **Contatto:** _[da completare]_
+**App:** Free · **Sviluppatore e titolare:** Nicholas Locatelli · **Contatto:** l'indirizzo email
+indicato nella scheda dell'app sullo store · **Versione:** 14 dicembre 2026
 
 ## In breve
 
-- L'app **non richiede registrazione** e non chiede nome, email o numero di telefono.
-- Tutto ciò che inserisci (data di inizio, impulsi, ricadute, note, stima del denaro, preferenze)
-  resta **solo sul tuo telefono**.
-- L'app **non invia dati** a server, non usa strumenti di analisi né pubblicità, non vende né
-  condivide dati.
-- I dati sono **esclusi dai backup automatici** di sistema (Android); puoi salvarne una copia
-  solo tu, con "Esporta in un file".
+L'app non richiede registrazione e non chiede nome, email o numero di telefono. Tutto ciò che
+inserisci resta solo su questo telefono. L'app non invia dati a server, non usa strumenti di
+analisi né pubblicità, non vende né condivide dati.
 
-## Quali dati tratta l'app e dove
+## Dati che inserisci
 
-| Dato                                       | Dove resta                                    | Chi vi accede                                 |
-| ------------------------------------------ | --------------------------------------------- | --------------------------------------------- |
-| Percorso, periodi, ricadute, impulsi, note | Database locale nello spazio privato dell'app | Solo tu, sul tuo telefono                     |
-| Stima del denaro (se la attivi)            | Come sopra                                    | Solo tu                                       |
-| Preferenze (tema, promemoria, blocco)      | Come sopra                                    | Solo tu                                       |
-| File di esportazione (se lo crei)          | Dove scegli tu                                | Chi ha accesso a quel file: **non è cifrato** |
+Restano nello spazio privato dell'app sul telefono:
 
-Poiché i dati non lasciano il dispositivo e non sono accessibili al titolare, il titolare non
-effettua trattamenti di dati personali per conto tuo. _[Da confermare in sede legale.]_
+- Percorso: date di inizio, periodi, ricadute, impulsi e note.
+- Stima del denaro, se la attivi.
+- Preferenze: lingua, paese, tema, promemoria, blocco dell'app.
+
+Questi dati possono riguardare la tua salute. Per questo non lasciano il telefono e nessuno,
+nemmeno lo sviluppatore, può leggerli.
+
+I dati sono esclusi dai backup automatici del sistema. Se crei un file con "Esporta in un file",
+decidi tu dove salvarlo: il file non è cifrato e chi vi accede può leggerlo.
 
 ## Permessi
 
-- **Notifiche** — solo se attivi i promemoria; i testi non rivelano il contenuto dell'app.
-- **Autenticazione biometrica / blocco schermo** — solo se attivi il blocco dell'app; l'app non
-  riceve né salva impronte, volto o PIN: li verifica il sistema operativo.
+Le notifiche servono solo per i promemoria che attivi, e i loro testi non rivelano il contenuto
+dell'app. L'impronta, il volto o il PIN del blocco dell'app sono verificati dal sistema operativo:
+l'app non li riceve e non li salva.
 
 ## Collegamenti esterni
 
-I numeri e i siti nella sezione Aiuto si aprono nell'app del telefono o nel browser solo quando
-li tocchi. Da quel momento valgono le informative di quei servizi.
+I numeri e i siti della sezione Aiuto si aprono nell'app del telefono o nel browser solo quando li
+tocchi. Da quel momento valgono le informative di quei servizi.
 
-## I tuoi diritti
+## Cancellazione
 
-Puoi cancellare tutto in ogni momento da **Impostazioni → Privacy e dati → Cancella tutti i
-dati**, oppure disinstallando l'app.
+Puoi cancellare tutto in ogni momento da Impostazioni → Privacy e dati → Cancella tutti i dati,
+oppure disinstallando l'app.
+
+## Modifiche
+
+Se l'informativa cambia, la nuova versione sarà nell'app e nella scheda dell'app sullo store.

@@ -126,6 +126,7 @@ export const ITALY: CountryHelp = {
     emergency: [EMERGENCY, TELEFONO_AMICO],
     faq: [],
     about: [],
+    privacy: [],
   },
   notes: {
     professional: {

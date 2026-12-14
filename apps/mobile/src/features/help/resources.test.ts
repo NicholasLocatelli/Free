@@ -90,7 +90,7 @@ describe.each(LANGUAGES)("help content tone (%s)", (language) => {
   });
 
   it("offers at least one resource in every practical section", () => {
-    for (const section of sections().filter((s) => !["faq", "about"].includes(s.id))) {
+    for (const section of sections().filter((s) => !["faq", "about", "privacy"].includes(s.id))) {
       expect(section.resources.length).toBeGreaterThan(0);
     }
   });

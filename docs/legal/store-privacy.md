@@ -19,3 +19,8 @@
 
 - [ ] Nessuna libreria aggiunta dopo questa data invia dati (analisi del bundle e del traffico di rete)
 - [ ] Le categorie "Salute e fitness" e i requisiti delle app sul tema dipendenze di ciascuno store
+- [ ] Dichiarazione app per la salute (Play): "Salute mentale e comportamentale", non dispositivo medico
+- [ ] Disclaimer "non è un dispositivo medico" nella descrizione dello store
+- [ ] Informativa pubblicata a un indirizzo pubblico e link nella Play Console
+
+Elenco completo con priorità: `docs/legal/publication-checklist.md`.
