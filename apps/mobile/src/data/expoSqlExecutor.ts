@@ -2,7 +2,7 @@ import { defaultDatabaseDirectory, openDatabaseAsync, type SQLiteDatabase } from
 import { excludeDirectoryFromBackup } from "../platform/backupExclusion";
 import type { SqlExecutor, SqlValue } from "./SqlExecutor";
 
-export const DATABASE_NAME = "free.db";
+const DATABASE_NAME = "free.db";
 
 interface ExpoLike {
   execAsync(sql: string): Promise<void>;
@@ -22,7 +22,7 @@ function wrap(db: ExpoLike, transaction: SqlExecutor["transaction"]): SqlExecuto
 }
 
 /** expo-sqlite adapter; transactions use a dedicated exclusive connection. */
-export function expoSqlExecutor(db: SQLiteDatabase): SqlExecutor {
+function expoSqlExecutor(db: SQLiteDatabase): SqlExecutor {
   const executor: SqlExecutor = wrap(db, (task) =>
     db.withExclusiveTransactionAsync(async (txn) => {
       await task(

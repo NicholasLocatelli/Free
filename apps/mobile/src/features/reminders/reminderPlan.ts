@@ -113,7 +113,7 @@ const localDateKey = (d: Date) =>
  * Text for a calendar day: looks random but is stable, so re-planning on every app start
  * never changes a day's message, and two consecutive days never repeat the same one.
  */
-export function checkInTitle(dateKey: string): string {
+function checkInTitle(dateKey: string): string {
   const titles = checkInTitles();
   const index = (key: string) => {
     let hash = 0;

@@ -4,6 +4,7 @@ import { t, type MessageKey } from "../../i18n";
 import { AppText, Button, TextField, Toggle } from "../../ui";
 import { checkInTitles, parseTimeOfDay, type ReminderPrefs } from "./reminderPlan";
 import { useReminders } from "./RemindersProvider";
+import { ErrorText } from "../shared/FormMessages";
 
 interface RemindersFormProps {
   /** Injected for tests. */
@@ -59,11 +60,7 @@ export function RemindersForm({ openSettings = defaultOpenSettings }: RemindersF
       <AppText variant="caption" color="muted">
         {t("reminders.preview", { title: checkInTitles()[0] ?? "" })}
       </AppText>
-      {message !== null && (
-        <AppText color="warning" accessibilityRole="alert">
-          {t(message)}
-        </AppText>
-      )}
+      <ErrorText error={message} />
       {message === "reminders.denied" && (
         <Button
           label={t("reminders.openSystemSettings")}

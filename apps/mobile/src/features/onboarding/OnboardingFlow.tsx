@@ -19,6 +19,7 @@ import {
 } from "./onboardingModel";
 import { RemindersForm } from "../reminders/RemindersForm";
 import { useOnboardingProgress } from "./useOnboardingProgress";
+import { ErrorText } from "../shared/FormMessages";
 
 const UNITS: readonly FrequencyUnit[] = ["day", "week", "month"];
 const DAYS_MAX_LENGTH = 4;
@@ -119,11 +120,7 @@ export function OnboardingFlow({ now = Date.now }: OnboardingFlowProps) {
         {t("onboarding.progress", { n: index + 1, total: ONBOARDING_STEPS.length })}
       </AppText>
       <StepContent step={step} draft={draft} edit={edit} now={now} />
-      {error !== null && (
-        <AppText color="warning" accessibilityRole="alert">
-          {t(error)}
-        </AppText>
-      )}
+      <ErrorText error={error} />
       <View style={styles.actions}>
         <Button label={primaryLabel} onPress={step === "reminders" ? finish : advance} />
         {back !== null && (

@@ -62,8 +62,6 @@ export const MIN_TOUCH_TARGET = 48;
 /** Height of primary actions such as "Ho un impulso". */
 export const PRIMARY_BUTTON_HEIGHT = 56;
 
-export const motion = { durationMs: 220 } as const;
-
 export type TypographyVariant = "display" | "timer" | "heading" | "body" | "bodyStrong" | "caption";
 
 export const typography: Readonly<Record<TypographyVariant, TextStyle>> = {

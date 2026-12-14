@@ -4,7 +4,7 @@ import { t } from "../../i18n";
 import { spellDigits } from "../../i18n/format";
 import { AppText, Button, Screen, spacing } from "../../ui";
 
-export const BREATHING_SECONDS = 60;
+const BREATHING_SECONDS = 60;
 export const WAIT_SECONDS = 15 * 60;
 const BREATH_PHASE_SECONDS = 4;
 const TICK_MS = 1_000;

@@ -30,7 +30,7 @@ Roadmap completa: [docs/product/roadmap.md](docs/product/roadmap.md).
 ## Struttura
 
 ```
-apps/mobile/        App Expo SDK 57 (React Native) con design system in src/ui
+apps/mobile/        App Expo SDK 58 (React Native) con design system in src/ui
 packages/core/      Motore di dominio puro TypeScript: periodi, ricadute, impulsi,
                     milestone, stima denaro. Nessuna dipendenza da React/piattaforma.
 docs/product/       Visione, principi, MVP, roadmap, competitor, help center, metriche

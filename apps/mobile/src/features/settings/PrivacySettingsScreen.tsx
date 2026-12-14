@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { formatDay } from "../../i18n/format";
-import { count, t, type MessageKey } from "../../i18n";
+import { count, t } from "../../i18n";
 import type { BackupFiles } from "../../platform/backupFiles";
 import { useJourneyStore } from "../../state/JourneyStoreProvider";
 import { useSettings } from "../../state/SettingsProvider";
@@ -26,6 +26,7 @@ import { useLocale } from "../locale/LocaleProvider";
 import { useAppLock } from "../lock/AppLockProvider";
 import { useReminders } from "../reminders/RemindersProvider";
 import { THEME_SETTINGS_KEY } from "./SettingsScreen";
+import { FeedbackText, type Feedback } from "../shared/FormMessages";
 
 interface PrivacySettingsScreenProps {
   files: BackupFiles;
@@ -34,8 +35,6 @@ interface PrivacySettingsScreenProps {
   onDeleted: () => void;
   now?: () => number;
 }
-
-type Feedback = { key: MessageKey; vars?: Record<string, string | number>; error: boolean };
 
 const isTheme = (v: string | undefined): v is ThemePreference =>
   v === "system" || v === "light" || v === "dark";
@@ -180,15 +179,7 @@ export function PrivacySettingsScreen({
         )}
       </Card>
 
-      {feedback && (
-        <AppText
-          color={feedback.error ? "warning" : "success"}
-          accessibilityRole={feedback.error ? "alert" : "text"}
-          accessibilityLiveRegion="polite"
-        >
-          {t(feedback.key, feedback.vars)}
-        </AppText>
-      )}
+      <FeedbackText feedback={feedback} />
 
       <Card>
         <AppText variant="heading" accessibilityRole="header">

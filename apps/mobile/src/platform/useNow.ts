@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 
 /** The timer shows minutes, so a 60 s tick is enough (less battery, less visual noise). */
-export const NOW_TICK_MS = 60_000;
+const NOW_TICK_MS = 60_000;
 
 /**
  * Current instant for read models. Elapsed time is always recomputed from stored

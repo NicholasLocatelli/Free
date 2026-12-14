@@ -18,6 +18,7 @@ import {
 import { toResource } from "../help/content";
 import { useCountryHelp } from "../locale/LocaleProvider";
 import { currentTimeText, parseMoment, type MomentInput } from "../shared/formInputs";
+import { ErrorText } from "../shared/FormMessages";
 
 type Step = "when" | "reflect" | "done";
 const DAYS_MAX_LENGTH = 4;
@@ -207,15 +208,6 @@ export function RelapseScreen({ onDone, onHelp, onCancel, now = Date.now }: Rela
         />
       </View>
     </Screen>
-  );
-}
-
-function ErrorText({ error }: { error: MessageKey | null }) {
-  if (error === null) return null;
-  return (
-    <AppText color="warning" accessibilityRole="alert">
-      {t(error)}
-    </AppText>
   );
 }
 
