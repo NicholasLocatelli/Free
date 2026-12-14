@@ -21,6 +21,7 @@ import {
   serializeBackup,
   type BackupContent,
 } from "../backup/backupFormat";
+import { useBlocker } from "../blocker/BlockerProvider";
 import { useLocale } from "../locale/LocaleProvider";
 import { useAppLock } from "../lock/AppLockProvider";
 import { useReminders } from "../reminders/RemindersProvider";
@@ -54,6 +55,7 @@ export function PrivacySettingsScreen({
   const reminders = useReminders();
   const { setPreference } = useThemeContext();
   const locale = useLocale();
+  const blocker = useBlocker();
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [pending, setPending] = useState<BackupContent | null>(null);
   const [confirmText, setConfirmText] = useState("");
@@ -126,6 +128,8 @@ export function PrivacySettingsScreen({
     await lock.reset();
     setPreference("system");
     locale.reset();
+    // Deleting the data also turns the blocker off; the purchase can be restored from the store.
+    await blocker.reset();
     onDeleted();
   };
 

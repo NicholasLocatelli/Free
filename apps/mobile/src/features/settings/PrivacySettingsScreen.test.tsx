@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import type { BackupFiles } from "../../platform/backupFiles";
+import { createFakeBlocker } from "../../test/fakeBlocker";
 import { createFakeDeviceAuth } from "../../test/fakeDeviceAuth";
 import { createFakeScheduler } from "../../test/fakeScheduler";
 import { newJourney, T0 } from "../../test/fixtures";
@@ -30,6 +31,8 @@ async function setup(
   const onDeleted = jest.fn();
   const auth = options.auth ?? createFakeDeviceAuth();
   const scheduler = createFakeScheduler();
+  const blocker = createFakeBlocker();
+  blocker.state.running = true;
   const settings = createMemorySettings({ theme: "dark" });
   const app = await renderApp(
     <PrivacySettingsScreen files={files} onBack={jest.fn()} onDeleted={onDeleted} now={() => T0} />,
@@ -38,9 +41,10 @@ async function setup(
       settings,
       auth: auth.auth,
       scheduler: scheduler.scheduler,
+      blocker,
     },
   );
-  return { ...app, shared, onDeleted, auth, scheduler };
+  return { ...app, shared, onDeleted, auth, scheduler, blocker };
 }
 
 describe("PrivacySettingsScreen", () => {
@@ -81,7 +85,7 @@ describe("PrivacySettingsScreen", () => {
   });
 
   it("deletes everything only after typing the confirmation word", async () => {
-    const { store, onDeleted, scheduler } = await setup();
+    const { store, onDeleted, scheduler, blocker } = await setup();
     const button = screen.getByRole("button", { name: "Cancella definitivamente" });
     expect(button).toBeDisabled();
     await fireEvent.changeText(screen.getByLabelText("Per confermare scrivi CANCELLA"), "CANCELLA");
@@ -92,6 +96,7 @@ describe("PrivacySettingsScreen", () => {
     // Settings removal is covered by the SQLite integration test (same database).
     expect(store.getState().journey).toBeNull();
     expect(scheduler.state.scheduled).toEqual([]);
+    expect(blocker.state.running).toBe(false);
   });
 
   it("turns the lock on after authenticating", async () => {

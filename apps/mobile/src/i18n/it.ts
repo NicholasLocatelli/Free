@@ -231,6 +231,38 @@ export const messages = {
   "help.noCountry.title": "Nessuna risorsa verificata per il tuo paese",
   "help.noCountry.body":
     "Per ora l'app ha numeri e servizi verificati solo per alcuni paesi. Se sei in pericolo, chiama il numero di emergenza del paese in cui ti trovi. Puoi scegliere il paese in Impostazioni.",
+  "settings.blocker": "Blocco dei siti di gioco",
+  "blocker.title": "Blocco dei siti di gioco",
+  "blocker.intro":
+    "Impedisce di aprire i siti di gioco d'azzardo su questo telefono. Il controllo avviene sul telefono: nessun sito visitato viene registrato o inviato.",
+  "blocker.limits":
+    "Nessun blocco è completo: siti nuovi, altre reti o altri dispositivi possono sfuggire. È un aiuto, non una garanzia.",
+  "blocker.freeTitle": "Alternative gratuite",
+  "blocker.freeBody": "Puoi proteggerti anche con strumenti gratuiti, come questi:",
+  "blocker.oneTime": "Pagamento unico, nessun abbonamento.",
+  "blocker.buy": "Acquista",
+  "blocker.buyPrice": "Acquista · {price}",
+  "blocker.restore": "Ripristina acquisti",
+  "blocker.restored": "Acquisto ripristinato.",
+  "blocker.notFound": "Nessun acquisto trovato per questo account dello store.",
+  "blocker.purchaseFailed": "L'acquisto non è stato completato. Puoi riprovare.",
+  "blocker.commitmentTitle": "Vuoi impegnarti per un periodo?",
+  "blocker.commitmentBody":
+    "Durante il periodo scelto Free non mostra il pulsante per disattivare il blocco.",
+  "blocker.commitmentNone": "Nessun impegno",
+  "blocker.enable": "Attiva il blocco",
+  "blocker.permissionNote":
+    "Il telefono ti chiederà il permesso di creare una VPN: serve solo a controllare i siti sul telefono, nessun dato esce.",
+  "blocker.permissionDenied": "Senza il permesso del telefono il blocco non può funzionare.",
+  "blocker.startFailed": "Non è stato possibile attivare il blocco. Riprova.",
+  "blocker.active": "Il blocco è attivo.",
+  "blocker.stopped":
+    "Il blocco risulta disattivato dal telefono (per esempio dalle impostazioni VPN).",
+  "blocker.restart": "Riattiva il blocco",
+  "blocker.committedUntil": "Impegno fino al {date}: potrai disattivarlo dopo questa data.",
+  "blocker.disable": "Disattiva il blocco",
+  "blocker.alwaysOnTip":
+    "Per renderlo più difficile da aggirare, nelle impostazioni VPN del telefono puoi attivare «VPN sempre attiva» per Free.",
 } as const;
 
 export type MessageKey = keyof typeof messages;

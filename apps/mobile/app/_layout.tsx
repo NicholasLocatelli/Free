@@ -1,11 +1,13 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
+import { BlockerProvider } from "../src/features/blocker/BlockerProvider";
 import { LocaleProvider, useLocale } from "../src/features/locale/LocaleProvider";
 import { AppLockProvider } from "../src/features/lock/AppLockProvider";
 import { RemindersProvider } from "../src/features/reminders/RemindersProvider";
 import { createDeviceAuth } from "../src/platform/deviceAuth";
 import { readDeviceLocale } from "../src/platform/deviceLocale";
+import { createDeviceBlockerEngine, createDeviceBlockerStore } from "../src/platform/siteBlocker";
 import { createExpoReminderScheduler } from "../src/platform/notifications";
 import { createAppServices } from "../src/state/createAppStore";
 import { JourneyStoreProvider } from "../src/state/JourneyStoreProvider";
@@ -50,6 +52,8 @@ export default function RootLayout() {
   const [services] = useState(createAppServices);
   const [scheduler] = useState(createExpoReminderScheduler);
   const [deviceAuth] = useState(createDeviceAuth);
+  const [blockerEngine] = useState(createDeviceBlockerEngine);
+  const [blockerStore] = useState(createDeviceBlockerStore);
   useEffect(() => {
     void services.journeyStore.getState().load();
   }, [services]);
@@ -59,12 +63,14 @@ export default function RootLayout() {
       <SettingsProvider settings={services.settings}>
         <LocaleProvider device={readDeviceLocale}>
           <RemindersProvider scheduler={scheduler}>
-            <ThemeProvider>
-              <SavedThemePreference />
-              <AppLockProvider auth={deviceAuth}>
-                <ThemedStack />
-              </AppLockProvider>
-            </ThemeProvider>
+            <BlockerProvider engine={blockerEngine} store={blockerStore}>
+              <ThemeProvider>
+                <SavedThemePreference />
+                <AppLockProvider auth={deviceAuth}>
+                  <ThemedStack />
+                </AppLockProvider>
+              </ThemeProvider>
+            </BlockerProvider>
           </RemindersProvider>
         </LocaleProvider>
       </SettingsProvider>

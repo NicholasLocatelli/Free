@@ -228,4 +228,35 @@ export const en: Readonly<Record<MessageKey, string>> = {
   "help.noCountry.title": "No verified sources of help for your country",
   "help.noCountry.body":
     "For now the app has verified numbers and services only for some countries. If you are in danger, call the emergency number of the country you are in. You can choose the country in Settings.",
+  "settings.blocker": "Gambling site blocker",
+  "blocker.title": "Gambling site blocker",
+  "blocker.intro":
+    "Stops gambling websites from opening on this phone. The check happens on the phone: no site you visit is recorded or sent anywhere.",
+  "blocker.limits":
+    "No blocker is complete: new sites, other networks or other devices can slip through. It is a help, not a guarantee.",
+  "blocker.freeTitle": "Free alternatives",
+  "blocker.freeBody": "You can also protect yourself with free tools, such as these:",
+  "blocker.oneTime": "One-time payment, no subscription.",
+  "blocker.buy": "Buy",
+  "blocker.buyPrice": "Buy · {price}",
+  "blocker.restore": "Restore purchases",
+  "blocker.restored": "Purchase restored.",
+  "blocker.notFound": "No purchase found for this store account.",
+  "blocker.purchaseFailed": "The purchase was not completed. You can try again.",
+  "blocker.commitmentTitle": "Would you like to commit for a period?",
+  "blocker.commitmentBody":
+    "During the period you choose, Free does not show the button to turn the blocker off.",
+  "blocker.commitmentNone": "No commitment",
+  "blocker.enable": "Turn on the blocker",
+  "blocker.permissionNote":
+    "Your phone will ask permission to create a VPN: it is only used to check sites on the phone, no data leaves it.",
+  "blocker.permissionDenied": "Without the phone's permission the blocker cannot work.",
+  "blocker.startFailed": "The blocker could not be turned on. Please try again.",
+  "blocker.active": "The blocker is on.",
+  "blocker.stopped": "The phone has turned the blocker off (for example in the VPN settings).",
+  "blocker.restart": "Turn the blocker back on",
+  "blocker.committedUntil": "Committed until {date}: you can turn it off after that date.",
+  "blocker.disable": "Turn off the blocker",
+  "blocker.alwaysOnTip":
+    "To make it harder to get around, you can turn on “Always-on VPN” for Free in your phone's VPN settings.",
 };

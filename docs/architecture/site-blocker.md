@@ -1,6 +1,6 @@
 # Blocco dei siti di gioco (funzione a pagamento)
 
-_Progetto del 2026-11-27, decisione D-030. Stato: fase 1 in corso (lista, corrispondenza dei domini, stato)._
+_Progetto del 2026-11-27, decisione D-030. Stato: fase 1 completata (lista, corrispondenza dei domini, stato, schermate); fase 2 (Android) da iniziare._
 
 ## Obiettivo
 
@@ -52,6 +52,17 @@ Android per primo, coerente con D-028.
   dominio padre è in lista. I casi condivisi con i filtri nativi sono in `matchVectors.json`.
 - Safari accetta un numero limitato di regole per estensione: per iOS (fase 4) servirà una
   selezione della lista.
+
+### Schermate (fase 1)
+
+- `features/blocker/BlockerScreen.tsx` (Impostazioni → Blocco dei siti di gioco): spiegazione,
+  limiti, privacy, prezzo da store con "Pagamento unico, nessun abbonamento", Ripristina
+  acquisti, scelta dell'impegno, stato (attivo o spento dal telefono) e **alternative gratuite
+  del paese sempre visibili** (in Italia l'autoesclusione ADM).
+- Motore del filtro e acquisti sono interfacce (`platform/siteBlocker.ts`). Finché le fasi 2 e 3
+  non sono pronte, le implementazioni del dispositivo rispondono "non disponibile" e la voce
+  nelle Impostazioni **non compare**: nessun utente vede un interruttore che non fa nulla.
+- "Cancella tutti i dati" spegne anche il blocco; l'acquisto si recupera con Ripristina acquisti.
 
 ## Impegno
 
