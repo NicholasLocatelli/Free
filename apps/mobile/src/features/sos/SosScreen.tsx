@@ -10,7 +10,7 @@ const BREATH_PHASE_SECONDS = 4;
 const TICK_MS = 1_000;
 const SECONDS_PER_MINUTE = 60;
 
-/** The country's helpline, in the user's language; null when none is verified there. */
+/** A country's helpline, in the user's language. */
 export interface SosHelpline {
   /** E.g. "il Telefono Verde". */
   name: string;
@@ -24,7 +24,8 @@ interface SosScreenProps {
   onRecord: () => void;
   onHelp: () => void;
   onClose: () => void;
-  helpline: SosHelpline | null;
+  /** Main helpline first; empty when none is verified for the country. */
+  helplines: readonly SosHelpline[];
   openUrl?: (url: string) => Promise<unknown>;
   now?: () => number;
 }
@@ -94,17 +95,52 @@ function GuidedTimer({
 
 const defaultOpenUrl = (url: string) => Linking.openURL(url);
 
+function HelplineButton({
+  helpline,
+  openUrl,
+}: {
+  helpline: SosHelpline;
+  openUrl: (url: string) => Promise<unknown>;
+}) {
+  const [callFailed, setCallFailed] = useState(false);
+  return (
+    <>
+      <Button
+        label={t("sos.call", { name: helpline.name, phone: helpline.phone })}
+        accessibilityHint={spellDigits(helpline.phone)}
+        variant="secondary"
+        onPress={async () => {
+          try {
+            await openUrl(`tel:${helpline.phone.replace(/\s/g, "")}`);
+          } catch {
+            setCallFailed(true);
+          }
+        }}
+      />
+      {helpline.hours !== undefined && (
+        <AppText variant="caption" color="muted">
+          {helpline.hours}
+        </AppText>
+      )}
+      {callFailed && (
+        <AppText color="warning" accessibilityRole="alert" selectable>
+          {t("resource.openFailed", { phone: helpline.phone })}
+        </AppText>
+      )}
+    </>
+  );
+}
+
 /** "Ho un impulso": immediate techniques first, recording second (Flow 3). */
 export function SosScreen({
   onRecord,
   onHelp,
   onClose,
-  helpline,
+  helplines,
   openUrl = defaultOpenUrl,
   now = Date.now,
 }: SosScreenProps) {
   const [mode, setMode] = useState<Mode>("menu");
-  const [callFailed, setCallFailed] = useState(false);
 
   if (mode !== "menu") {
     return (
@@ -141,32 +177,9 @@ export function SosScreen({
             setMode("wait");
           }}
         />
-        {helpline && (
-          <>
-            <Button
-              label={t("sos.call", { name: helpline.name, phone: helpline.phone })}
-              accessibilityHint={spellDigits(helpline.phone)}
-              variant="secondary"
-              onPress={async () => {
-                try {
-                  await openUrl(`tel:${helpline.phone.replace(/\s/g, "")}`);
-                } catch {
-                  setCallFailed(true);
-                }
-              }}
-            />
-            {helpline.hours !== undefined && (
-              <AppText variant="caption" color="muted">
-                {helpline.hours}
-              </AppText>
-            )}
-            {callFailed && (
-              <AppText color="warning" accessibilityRole="alert" selectable>
-                {t("resource.openFailed", { phone: helpline.phone })}
-              </AppText>
-            )}
-          </>
-        )}
+        {helplines.map((helpline) => (
+          <HelplineButton key={helpline.phone} helpline={helpline} openUrl={openUrl} />
+        ))}
       </View>
       <Button label={t("sos.record")} onPress={onRecord} />
       <Button label={t("help.more")} variant="tertiary" onPress={onHelp} />

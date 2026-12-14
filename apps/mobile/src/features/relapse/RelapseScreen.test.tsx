@@ -48,6 +48,7 @@ describe("RelapseScreen", () => {
       ),
     ).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "Chiama 800 558822" })).toBeOnTheScreen();
+    expect(screen.getByRole("button", { name: "Chiama 800 940 789" })).toBeOnTheScreen();
 
     const journey = store.getState().journey;
     expect(journey?.periods).toHaveLength(2);

@@ -25,6 +25,8 @@ export interface CountryHelp {
   helpline: CountryResource;
   /** Short name for the urge screen button, e.g. "Telefono Verde". */
   helplineShortName: Localized;
+  /** A second number offered next to the helpline, e.g. one open for longer hours. */
+  secondHelpline?: { resource: CountryResource; shortName: Localized };
   resources: Readonly<Record<HelpSectionId, readonly CountryResource[]>>;
   /** Country-specific paragraphs appended to a section ("• " marks a list item). */
   notes: Partial<Readonly<Record<HelpSectionId, Localized<readonly string[]>>>>;

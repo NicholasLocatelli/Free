@@ -62,6 +62,9 @@ export function RelapseScreen({ onDone, onHelp, onCancel, now = Date.now }: Rela
           <>
             <AppText variant="heading">{t("relapse.supportTitle")}</AppText>
             <ResourceCard resource={toResource(countryHelp.helpline)} />
+            {countryHelp.secondHelpline && (
+              <ResourceCard resource={toResource(countryHelp.secondHelpline.resource)} />
+            )}
           </>
         )}
         <Button label={t("help.more")} variant="secondary" onPress={onHelp} />

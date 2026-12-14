@@ -8,6 +8,12 @@ const TELEFONO_VERDE: SosHelpline = {
   hours: "Lunedì–venerdì, 10:00–16:00 · gratuito e anonimo",
 };
 
+const NUMERO_DIPENDENZE: SosHelpline = {
+  name: "il Numero Verde Dipendenze",
+  phone: "800 940 789",
+  hours: "Lunedì–venerdì, 10:00–19:30 · gratuito e anonimo",
+};
+
 describe("SosScreen", () => {
   beforeEach(() => {
     jest.useFakeTimers();
@@ -18,7 +24,7 @@ describe("SosScreen", () => {
 
   function setup(
     openUrl = jest.fn(() => Promise.resolve()),
-    helpline: SosHelpline | null = TELEFONO_VERDE,
+    helplines: readonly SosHelpline[] = [TELEFONO_VERDE],
   ) {
     let clock = 0;
     const onRecord = jest.fn();
@@ -29,7 +35,7 @@ describe("SosScreen", () => {
         onRecord={onRecord}
         onHelp={onHelp}
         onClose={onClose}
-        helpline={helpline}
+        helplines={helplines}
         openUrl={openUrl}
         now={() => clock}
       />,
@@ -76,8 +82,21 @@ describe("SosScreen", () => {
     expect(screen.getByText(TELEFONO_VERDE.hours ?? "")).toBeOnTheScreen();
   });
 
+  it("offers the second helpline as another option", async () => {
+    const { utils, openUrl } = setup(undefined, [TELEFONO_VERDE, NUMERO_DIPENDENZE]);
+    await utils;
+    expect(
+      screen.getByRole("button", { name: "Chiama il Telefono Verde 800 558822" }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(NUMERO_DIPENDENZE.hours ?? "")).toBeOnTheScreen();
+    await fireEvent.press(
+      screen.getByRole("button", { name: "Chiama il Numero Verde Dipendenze 800 940 789" }),
+    );
+    expect(openUrl).toHaveBeenCalledWith("tel:800940789");
+  });
+
   it("offers no call when the country has no verified helpline", async () => {
-    const { utils } = setup(undefined, null);
+    const { utils } = setup(undefined, []);
     await utils;
     expect(screen.queryByRole("button", { name: /^Chiama/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Altre risorse di aiuto" })).toBeOnTheScreen();
