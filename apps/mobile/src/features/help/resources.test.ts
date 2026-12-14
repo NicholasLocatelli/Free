@@ -30,7 +30,11 @@ describe("support resources", () => {
     const documented = Date.UTC(Number(y), Number(m) - 1, Number(d));
     expect(IT_VERIFIED_AT).toBe(documented);
     for (const resource of Object.values(COUNTRIES.IT.resources).flat()) {
-      expect(resource.verifiedAt).toBe(documented);
+      // A resource added after the last full re-verification carries its own, later date.
+      if (resource.verifiedAt === documented) continue;
+      expect(resource.verifiedAt).toBeGreaterThan(documented);
+      const day = new Date(resource.verifiedAt).toISOString().slice(0, 10);
+      expect(HELP_CENTER_DOC).toContain(`Verificato il ${day}`);
     }
   });
 
@@ -45,6 +49,10 @@ describe("support resources", () => {
     (_code, country) => {
       expect(country.helpline.phone).toBeDefined();
       expect(Object.values(country.resources).flat()).toContain(country.helpline);
+      if (country.secondHelpline) {
+        expect(country.secondHelpline.resource.phone).toBeDefined();
+        expect(Object.values(country.resources).flat()).toContain(country.secondHelpline.resource);
+      }
     },
   );
 

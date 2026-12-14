@@ -20,5 +20,6 @@ export function detectCountry(region: string | null | undefined): CountryCode | 
 /** Every stored resource, for the consistency test with docs/product/help-center.md. */
 export const ALL_COUNTRY_RESOURCES = Object.values(COUNTRIES).flatMap((country) => [
   country.helpline,
+  ...(country.secondHelpline ? [country.secondHelpline.resource] : []),
   ...Object.values(country.resources).flat(),
 ]);

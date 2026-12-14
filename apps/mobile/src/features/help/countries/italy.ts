@@ -24,6 +24,28 @@ export const TVNGA: CountryResource = {
   verifiedAt: IT_VERIFIED_AT,
 };
 
+/** Checked on 2026-12-14, see docs/product/help-center.md. */
+export const NUD_VERIFIED_AT = Date.UTC(2026, 11, 14);
+
+export const NUMERO_UNICO_DIPENDENZE: CountryResource = {
+  name: {
+    it: "Numero Verde Nazionale Dipendenze",
+    en: "National addiction helpline (Numero Verde Dipendenze)",
+  },
+  description: {
+    it: "Ascolto, informazione e orientamento su tutte le dipendenze, gioco d'azzardo compreso. Anche per i familiari.",
+    en: "Listening, information and referral for every kind of addiction, gambling included. Also for family members. In Italian.",
+  },
+  hours: {
+    it: "Lunedì–venerdì, 10:00–19:30 · gratuito e anonimo",
+    en: "Monday–Friday, 10:00–19:30 · free and anonymous",
+  },
+  phone: "800 940 789",
+  url: "https://www.iss.it/en/-/numero-verde-nazionale-dipendenze-800-940-789",
+  source: "Istituto Superiore di Sanità",
+  verifiedAt: NUD_VERIFIED_AT,
+};
+
 export const SERVICES_MAP: CountryResource = {
   name: { it: "Mappa dei servizi di cura", en: "Map of treatment services" },
   description: {
@@ -92,10 +114,14 @@ export const ITALY: CountryHelp = {
   code: "IT",
   helpline: TVNGA,
   helplineShortName: { it: "il Telefono Verde", en: "the Telefono Verde" },
+  secondHelpline: {
+    resource: NUMERO_UNICO_DIPENDENZE,
+    shortName: { it: "il Numero Verde Dipendenze", en: "the addiction helpline" },
+  },
   resources: {
-    urge: [TVNGA],
-    "after-relapse": [TVNGA, GAMBLERS_ANONYMOUS],
-    professional: [TVNGA, SERVICES_MAP, GAMBLERS_ANONYMOUS],
+    urge: [TVNGA, NUMERO_UNICO_DIPENDENZE],
+    "after-relapse": [TVNGA, NUMERO_UNICO_DIPENDENZE, GAMBLERS_ANONYMOUS],
+    professional: [TVNGA, NUMERO_UNICO_DIPENDENZE, SERVICES_MAP, GAMBLERS_ANONYMOUS],
     protect: [SELF_EXCLUSION],
     emergency: [EMERGENCY, TELEFONO_AMICO],
     faq: [],
@@ -105,11 +131,11 @@ export const ITALY: CountryHelp = {
     professional: {
       it: [
         "In Italia esistono servizi specializzati in tutto il territorio. Quelli del Servizio Sanitario Nazionale (Ser.D.) sono gratuiti.",
-        "Il Telefono Verde può indicarti il servizio più adatto vicino a te.",
+        "Il Telefono Verde può indicarti il servizio più adatto vicino a te. Se è chiuso, il Numero Verde Dipendenze risponde fino alle 19:30.",
       ],
       en: [
         "In Italy there are specialised services throughout the country. Those of the National Health Service (Ser.D.) are free.",
-        "The Telefono Verde helpline can point you to the most suitable service near you.",
+        "The Telefono Verde helpline can point you to the most suitable service near you. When it is closed, the national addiction helpline answers until 19:30.",
       ],
     },
     protect: {
