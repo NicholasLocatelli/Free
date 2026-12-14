@@ -8,6 +8,9 @@ import { LocaleProvider, type DeviceLocale } from "../features/locale/LocaleProv
 import type { ReminderScheduler } from "../platform/notifications";
 import { createFakeScheduler } from "./fakeScheduler";
 import { AppLockProvider } from "../features/lock/AppLockProvider";
+import { BlockerProvider } from "../features/blocker/BlockerProvider";
+import type { BlockerEngine, BlockerStore } from "../platform/siteBlocker";
+import { createFakeBlocker } from "./fakeBlocker";
 import type { DeviceAuth } from "../platform/deviceAuth";
 import { createFakeDeviceAuth } from "./fakeDeviceAuth";
 import { idSequence } from "./fixtures";
@@ -24,6 +27,8 @@ interface Options {
   auth?: DeviceAuth;
   /** Defaults to an Italian phone in Italy. */
   device?: DeviceLocale;
+  /** Defaults to a device where the blocker is not available. */
+  blocker?: { engine: BlockerEngine; store: BlockerStore };
 }
 
 export const ITALIAN_PHONE: DeviceLocale = { languages: ["it"], region: "IT" };
@@ -37,6 +42,7 @@ export async function renderApp(ui: ReactElement, options: Options = {}) {
     now: options.now ?? Date.now,
     newId: idSequence(),
   });
+  const blocker = options.blocker ?? createFakeBlocker({ available: false });
   if (options.load ?? true) await store.getState().load();
   await renderWithTheme(
     <JourneyStoreProvider store={store}>
@@ -46,9 +52,15 @@ export async function renderApp(ui: ReactElement, options: Options = {}) {
             scheduler={options.scheduler ?? createFakeScheduler().scheduler}
             now={options.now ?? Date.now}
           >
-            <AppLockProvider auth={options.auth ?? createFakeDeviceAuth().auth}>
-              {ui}
-            </AppLockProvider>
+            <BlockerProvider
+              engine={blocker.engine}
+              store={blocker.store}
+              {...(options.now ? { now: options.now } : {})}
+            >
+              <AppLockProvider auth={options.auth ?? createFakeDeviceAuth().auth}>
+                {ui}
+              </AppLockProvider>
+            </BlockerProvider>
           </RemindersProvider>
         </LocaleProvider>
       </SettingsProvider>

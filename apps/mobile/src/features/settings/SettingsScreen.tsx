@@ -1,6 +1,7 @@
 import { LANGUAGE_NAMES, LANGUAGES, t } from "../../i18n";
 import { COUNTRY_CODES } from "../help/countries";
 import { useLocale, type CountryPreference } from "../locale/LocaleProvider";
+import { useBlocker } from "../blocker/BlockerProvider";
 import { useSettings } from "../../state/SettingsProvider";
 import {
   AppText,
@@ -13,7 +14,7 @@ import {
   type ThemePreference,
 } from "../../ui";
 
-export type SettingsSection = "money" | "goals" | "start" | "reminders" | "privacy";
+export type SettingsSection = "money" | "goals" | "start" | "reminders" | "privacy" | "blocker";
 export const THEME_SETTINGS_KEY = "theme";
 const PREFERENCES: readonly ThemePreference[] = ["system", "light", "dark"];
 
@@ -26,6 +27,7 @@ export function SettingsScreen({ onOpen, onBack }: SettingsScreenProps) {
   const { preference, setPreference } = useThemeContext();
   const settings = useSettings();
   const locale = useLocale();
+  const blocker = useBlocker();
   const countryOptions: readonly CountryPreference[] = ["auto", ...COUNTRY_CODES, "none"];
   const countryLabel = (option: CountryPreference) =>
     option === "auto"
@@ -56,6 +58,8 @@ export function SettingsScreen({ onOpen, onBack }: SettingsScreenProps) {
       {section("start", t("settings.start"))}
       {section("reminders", t("settings.reminders"))}
       {section("privacy", t("settings.privacy"))}
+      {/* Shown only where the filter and the purchase really work on this device (D-030). */}
+      {blocker.available && section("blocker", t("settings.blocker"))}
       <ChoiceGroup label={t("settings.theme")}>
         {PREFERENCES.map((p) => (
           <Chip
